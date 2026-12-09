@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>whereisit — Graphite Archive brand direction</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --canvas: #f3f2ef;
+      --surface: #ffffff;
+      --subtle: #ebebe9;
+      --hover: #e5e5e3;
+      --line: #d8d8d5;
+      --line-strong: #b7b9b9;
+      --ink: #292c30;
+      --secondary: #555b61;
+      --muted: #626970;
+      --accent: #343a40;
+      --accent-dark: #272c31;
+      --accent-soft: #e5e7e8;
+      --accent-line: #858d95;
+      --danger: #a2473b;
+      --font: "Segoe UI Variable", "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font-family: var(--font); font-size: 14px; line-height: 1.5; }
+    button, input { font: inherit; }
+    .page { max-width: 1480px; margin: 0 auto; padding: 0 44px 100px; }
+    .topline { display: flex; justify-content: space-between; align-items: center; padding: 28px 0; border-bottom: 1px solid var(--line); color: var(--secondary); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+    .topline a { color: var(--accent-dark); text-decoration: none; border-bottom: 1px solid var(--accent-line); }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, .75fr); gap: 60px; padding: 78px 0 80px; align-items: end; }
+    .eyebrow { margin: 0 0 19px; color: var(--accent-dark); font-size: 12px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    h1 { max-width: 900px; margin: 0; font-size: clamp(54px, 7vw, 104px); line-height: .98; font-weight: 600; letter-spacing: -.064em; }
+    .hero p.lead { max-width: 700px; margin: 30px 0 0; color: var(--secondary); font-size: 21px; line-height: 1.45; letter-spacing: -.015em; }
+    .hero-note { border-left: 2px solid var(--accent); padding: 7px 0 7px 22px; color: var(--secondary); font-size: 15px; }
+    .hero-note strong { display: block; margin-bottom: 8px; color: var(--ink); font-size: 14px; }
+    .section { padding: 72px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 32px; margin-bottom: 32px; }
+    .section-head h2 { margin: 0; font-size: 35px; line-height: 1.15; font-weight: 600; letter-spacing: -.04em; }
+    .section-head p { width: min(100%, 480px); margin: 0; color: var(--secondary); font-size: 15px; }
+    .section-number { display: inline-block; margin-right: 12px; color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: 0; vertical-align: .3em; }
+    .brand-grid { display: grid; grid-template-columns: 1.4fr .6fr; gap: 18px; }
+    .brand-card { min-height: 300px; display: flex; align-items: center; justify-content: center; gap: 27px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+    .brand-card.dark { background: #181818; border-color: #181818; color: #f3f2ef; }
+    .brand-lockup { font-size: clamp(36px, 4vw, 60px); font-weight: 600; letter-spacing: -.055em; white-space: nowrap; }
+    .brand-caption { margin-top: 14px; color: var(--muted); font-size: 12px; }
+    .mark { display: block; flex: none; }
+    .taskbar-variants { display: flex; gap: 12px; margin-top: 28px; }
+    .taskbar-sample { display: flex; align-items: center; gap: 14px; min-width: 190px; padding: 16px 20px; border-radius: 10px; font-size: 12px; font-weight: 600; }
+    .taskbar-sample.dark-bar { color: #f3f2ef; background: #181818; }
+    .taskbar-sample.light-bar { color: #292c30; background: #f3f2ef; border: 1px solid var(--line); }
+    .taskbar-sample img { display: block; width: 32px; height: 32px; }
+    .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px; }
+    .principle { padding: 23px 25px 25px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+    .principle b { display: block; margin-bottom: 9px; font-size: 15px; }
+    .principle p { margin: 0; color: var(--secondary); font-size: 13px; }
+    .swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+    .swatch { overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 11px; }
+    .swatch-color { height: 114px; border-bottom: 1px solid rgba(41, 44, 48, .08); }
+    .swatch-label { padding: 12px 13px 13px; }
+    .swatch-label b, .swatch-label code { display: block; }
+    .swatch-label b { font-size: 12px; }
+    .swatch-label code { margin-top: 3px; color: var(--secondary); font-family: var(--font); font-size: 11px; }
+    .palette-note { margin: 20px 0 0; color: var(--secondary); font-size: 13px; }
+    .type-panel { display: grid; grid-template-columns: 1.2fr .8fr; gap: 18px; }
+    .type-sample, .type-rules { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 30px; }
+    .type-sample .big { margin: 0; font-size: clamp(31px, 3vw, 50px); line-height: 1.14; letter-spacing: -.04em; font-weight: 600; }
+    .type-sample .medium { margin: 18px 0 8px; font-size: 20px; font-weight: 600; }
+    .type-sample .regular { margin: 0; color: var(--secondary); font-size: 15px; }
+    .type-sample .path { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--secondary); font-size: 13px; overflow-wrap: anywhere; }
+    .small-label { display: block; margin-bottom: 12px; color: var(--accent-dark); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .type-rules dl { margin: 0; }
+    .type-rules dl div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+    .type-rules dt { font-weight: 600; }
+    .type-rules dd { margin: 0; color: var(--secondary); text-align: right; }
+    .type-rules p { margin: 24px 0 0; color: var(--secondary); font-size: 13px; }
+    .app-frame { position: relative; overflow: hidden; border: 1px solid #b7b9b9; border-radius: 10px; background: var(--surface); box-shadow: 0 22px 45px rgba(41,44,48,.11), 0 3px 7px rgba(41,44,48,.05); }
+    .window-controls { position: absolute; top: 14px; right: 0; z-index: 2; display: flex; align-items: center; height: 38px; background: var(--canvas); }
+    .window-control { display: grid; width: 46px; height: 38px; place-items: center; color: var(--ink); }
+    .window-control svg { display: block; width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: square; }
+    .window-control:hover { background: #e8e8e6; }
+    .window-control.close:hover { background: #c42b1c; color: #fff; }
+    .app-body { display: grid; grid-template-columns: 208px minmax(510px, 1fr) 256px; min-height: 560px; }
+    .sidebar { padding: 10px 13px 21px; background: var(--subtle); border-right: 1px solid var(--line); }
+    .nav-label { margin: 23px 9px 8px; color: var(--muted); font-size: 11px; font-weight: 600; }
+    .nav-item { display: flex; align-items: center; gap: 11px; height: 37px; margin: 2px 0; padding: 0 12px; border-radius: 8px; color: var(--secondary); font-size: 13px; }
+    .nav-item.active { background: var(--accent-soft); color: var(--ink); font-weight: 600; }
+    .nav-item svg { width: 16px; height: 16px; stroke: currentColor; }
+    .nav-item.active svg { stroke: var(--accent-dark); }
+    .filter-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 11px; color: var(--secondary); font-size: 12px; }
+    .filter-row span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; }
+    .dot { display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--accent); vertical-align: 1px; }
+    .dot.network { background: #80643a; }
+    .dot.sync { background: #6c5d72; }
+    .main-pane { display: flex; flex-direction: column; min-width: 0; background: var(--canvas); }
+    .app-toolbar { height: 66px; display: flex; align-items: center; gap: 14px; padding: 0 23px; border-bottom: 1px solid var(--line); }
+    .search-mock { height: 43px; display: flex; align-items: center; gap: 11px; flex: 1; min-width: 0; padding: 0 14px; background: var(--surface); border: 1px solid var(--accent-line); border-radius: 9px; box-shadow: 0 0 0 2px rgba(52,58,64,.16); color: var(--ink); font-size: 15px; }
+    .search-mock svg { width: 18px; height: 18px; stroke: var(--accent); flex: none; }
+    .search-mock span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .icon-button { display: grid; width: 34px; height: 34px; flex: none; place-items: center; color: var(--secondary); border: 1px solid transparent; border-radius: 7px; }
+    .icon-button svg { width: 18px; height: 18px; stroke: currentColor; }
+    .meta-bar { display: flex; justify-content: space-between; align-items: center; padding: 12px 23px; color: var(--secondary); font-size: 12px; }
+    .meta-bar strong { color: var(--ink); font-weight: 600; }
+    .results-card { margin: 0 16px 15px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+    .result-grid { display: grid; grid-template-columns: minmax(230px, 2fr) minmax(145px, 1.3fr) 52px 60px 78px 68px; align-items: center; column-gap: 12px; }
+    .results-head { height: 33px; padding: 0 16px; color: var(--muted); border-bottom: 1px solid var(--line); font-size: 11px; font-weight: 600; }
+    .results-head span:nth-child(4) { text-align: right; }
+    .result-row { height: 37px; padding: 0 16px; border-bottom: 1px solid #ececea; font-size: 12px; }
+    .result-row:last-child { border-bottom: 0; }
+    .result-row.selected { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+    .file-cell { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .row-glyph { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; color: var(--secondary); }
+    .row-glyph.pdf { color: #914f43; }
+    .row-glyph.xls { color: #4b555e; }
+    .row-glyph.folder { color: #80643a; }
+    .file-icon { display: grid; width: 27px; height: 31px; flex: none; place-items: center; border: 1px solid var(--line); border-radius: 5px; background: var(--subtle); color: var(--secondary); font-size: 9px; font-weight: 700; letter-spacing: .03em; }
+    .file-icon.pdf { background: #f3e6e1; color: #914f43; border-color: #ead6ce; }
+    .file-icon.xls { background: #e8eaec; color: #4b555e; border-color: #d5d9dc; }
+    .file-icon.folder { background: #f2ebdc; color: #80643a; border-color: #e5d9bd; }
+    .file-name { min-width: 0; flex: 1; overflow: hidden; color: var(--ink); font-size: 12px; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
+    .match { background: #d9dcdf; border-radius: 2px; }
+    .folder-cell { overflow: hidden; color: var(--secondary); white-space: nowrap; text-overflow: ellipsis; }
+    .type-cell, .source-cell { overflow: hidden; color: var(--secondary); white-space: nowrap; text-overflow: ellipsis; }
+    .size-cell { color: var(--secondary); text-align: right; font-variant-numeric: tabular-nums; }
+    .date-cell { color: var(--secondary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .status-bar { display: flex; justify-content: space-between; align-items: flex-end; margin-top: auto; padding: 0 23px 12px; color: var(--muted); font-size: 11px; }
+    .preview { min-width: 0; padding: 0 19px 23px; background: var(--surface); border-left: 1px solid var(--line); }
+    .preview-top { display: flex; align-items: center; justify-content: space-between; height: 66px; margin: 0 -19px 15px; padding-left: 19px; background: var(--canvas); border-bottom: 1px solid var(--line); }
+    .preview-label { color: var(--muted); font-size: 11px; font-weight: 600; }
+    .preview .file-icon { width: 44px; height: 50px; font-size: 12px; }
+    .preview h3 { margin: 16px 0 3px; overflow-wrap: anywhere; font-size: 17px; line-height: 1.2; letter-spacing: -.025em; }
+    .preview .sub { margin: 0; color: var(--secondary); font-size: 12px; }
+    .badges { display: flex; gap: 6px; margin: 14px 0 21px; }
+    .badge { padding: 3px 8px; background: var(--subtle); border-radius: 20px; color: var(--secondary); font-size: 10px; font-weight: 600; }
+    .badge.local { background: #e8eaec; color: #4b555e; }
+    .badge.network { background: #f2ebdc; color: #80643a; }
+    .preview dl { margin: 0; border-top: 1px solid var(--line); }
+    .preview dl div { padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .preview dt { color: var(--muted); font-size: 10px; }
+    .preview dd { margin: 2px 0 0; color: var(--ink); font-size: 12px; overflow-wrap: anywhere; }
+    .preview-actions { display: flex; gap: 7px; margin-top: 18px; }
+    .btn { min-height: 35px; display: inline-flex; align-items: center; justify-content: center; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 12px; font-weight: 600; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .mock-caption { display: flex; justify-content: space-between; gap: 25px; margin-top: 15px; color: var(--secondary); font-size: 12px; }
+    .component-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .component { min-height: 210px; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+    .component .sample { margin-top: 25px; }
+    .field { display: flex; align-items: center; height: 44px; gap: 10px; padding: 0 13px; border: 1px solid var(--accent-line); border-radius: 9px; box-shadow: 0 0 0 2px rgba(52,58,64,.16); color: var(--secondary); font-size: 15px; }
+    .field svg { width: 17px; height: 17px; stroke: var(--accent); }
+    .sample-row { display: flex; gap: 9px; flex-wrap: wrap; }
+    .chip { display: inline-block; padding: 6px 12px; border: 1px solid var(--line); border-radius: 18px; color: var(--secondary); font-size: 12px; }
+    .chip.selected { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent-dark); font-weight: 600; }
+    .component p { margin: 15px 0 0; color: var(--secondary); font-size: 12px; }
+    .checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .do, .avoid { padding: 26px 29px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+    .do h3, .avoid h3 { margin: 0 0 15px; font-size: 16px; }
+    .do h3 { color: var(--accent-dark); }
+    .avoid h3 { color: var(--danger); }
+    .checklist ul { margin: 0; padding-left: 19px; color: var(--secondary); font-size: 13px; }
+    .checklist li + li { margin-top: 8px; }
+    footer { padding-top: 25px; border-top: 1px solid var(--line); color: var(--secondary); font-size: 12px; }
+    footer a { color: var(--accent-dark); }
+    @media (max-width: 1100px) {
+      .page { padding-left: 28px; padding-right: 28px; }
+      .swatches { grid-template-columns: repeat(3, 1fr); }
+      .app-frame { overflow-x: auto; }
+      .app-body { min-width: 1220px; }
+    }
+    @media (max-width: 700px) {
+      .page { padding: 0 18px 70px; }
+      .hero, .brand-grid, .type-panel, .checklist { grid-template-columns: 1fr; }
+      .hero { gap: 38px; padding: 60px 0; }
+      .hero p.lead { font-size: 18px; }
+      .section { padding: 52px 0; }
+      .section-head { display: block; }
+      .section-head h2 { margin-bottom: 13px; font-size: 30px; }
+      .three, .component-grid { grid-template-columns: 1fr; }
+      .swatches { grid-template-columns: repeat(2, 1fr); }
+      .brand-card { min-height: 220px; }
+      .brand-lockup { font-size: 37px; }
+      .mock-caption { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke-width="1.8"/><path d="m16 16 4.8 4.8" fill="none" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke-width="1.7"/><path d="M12 7v5l3.5 2" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3L12 17.4l-5.6 3 1.1-6.3L3 9.6l6.3-.9L12 3Z" fill="none" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke-width="1.7"/><path d="M10 3h4l.5 2.2 2 .9 2-.9 2.8 2.8-.9 2 .9 2-.9 2 .9 2-2.8 2.8-2-.9-2 .9L14 21h-4l-.5-2.2-2-.9-2 .9-2.8-2.8.9-2-.9-2 .9-2-.9-2L5.5 5l2 .9 2-.9L10 3Z" fill="none" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke-width="1.7"/><path d="M15 4v16" fill="none" stroke-width="1.7"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2.8h8l4 4V21H6a2 2 0 0 1-2-2V4.8a2 2 0 0 1 2-2Z"/><path d="M14 2.8V7h4"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M2.5 7a2 2 0 0 1 2-2h5l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2V7Z"/></symbol>
+  </svg>
+  <main class="page">
+    <div class="topline"><span>whereisit / graphite direction / 03</span><a href="BRAND_GUIDE.md">Read the implementation brief ↗</a></div>
+
+    <header class="hero">
+      <div><p class="eyebrow">Find the file. Keep the context.</p><h1>Graphite<br>Archive.</h1><p class="lead">An assured, precise identity for whereisit. Warm paper surfaces and graphite details give the work room to breathe.</p></div>
+      <div class="hero-note"><strong>Design intent</strong>The lowercase wordmark and Slash + dot symbol carry the identity. Graphite defines actions, focus, and selection; names and locations stay first.</div>
+    </header>
+
+    <section class="section" aria-labelledby="identity-title">
+      <div class="section-head"><h2 id="identity-title"><span class="section-number">01</span>Identity</h2><p>The Slash + dot mark shows a path leading to the answer. The wordmark is always lowercase. A compact lockup sits above the application sidebar navigation.</p></div>
+      <div class="brand-grid">
+        <div><div class="brand-card">
+          <img class="mark" src="../assets/brand/mark-source.svg" width="64" height="64" alt="Slash + dot mark">
+          <span class="brand-lockup">whereisit</span></div><p class="brand-caption">Primary lockup / lowercase wordmark and graphite Slash + dot</p></div>
+        <div><div class="brand-card dark"><img class="mark" src="../assets/brand/mark-reversed.svg" width="64" height="64" alt=""><span class="brand-lockup">whereisit</span></div><p class="brand-caption">Reversed lockup / warm paper on graphite</p></div>
+      </div>
+      <div class="taskbar-variants" aria-label="App icon on dark and light taskbars">
+        <div class="taskbar-sample dark-bar"><img src="../assets/brand/app-icon-32.png" alt="Two-tone whereisit app icon">Dark taskbar</div>
+        <div class="taskbar-sample light-bar"><img src="../assets/brand/app-icon-32.png" alt="Two-tone whereisit app icon">Light taskbar</div>
+      </div>
+      <p class="brand-caption">The Windows app icon uses a transparent warm off-white and grey symbol for visibility on a dark taskbar. The transparent brand mark above stays unchanged.</p>
+      <div class="three"><div class="principle"><b>Useful before decorative</b><p>The interface gives space to result names and locations, not oversized brand treatments.</p></div><div class="principle"><b>Calm under density</b><p>Thin rules, warm surfaces, and restrained selection make long result lists easier to scan.</p></div><div class="principle"><b>Native and dependable</b><p>Segoe UI keeps the app at home on Windows without a new font dependency.</p></div></div>
+    </section>
+
+    <section class="section" aria-labelledby="palette-title">
+      <div class="section-head"><h2 id="palette-title"><span class="section-number">02</span>Palette</h2><p>Warm paper and neutral charcoal are paired appearances. The dark canvas uses the chosen #181818 reference, with no blue cast.</p></div>
+      <div class="swatches">
+        <div class="swatch"><div class="swatch-color" style="background:#f3f2ef"></div><div class="swatch-label"><b>Canvas</b><code>#F3F2EF</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#ffffff"></div><div class="swatch-label"><b>Surface</b><code>#FFFFFF</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#ebebe9"></div><div class="swatch-label"><b>Quiet surface</b><code>#EBEBE9</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#292c30"></div><div class="swatch-label"><b>Graphite ink</b><code>#292C30</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#343a40"></div><div class="swatch-label"><b>Action graphite</b><code>#343A40</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#e5e7e8"></div><div class="swatch-label"><b>Selection wash</b><code>#E5E7E8</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#181818"></div><div class="swatch-label"><b>Dark canvas</b><code>#181818</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#222222"></div><div class="swatch-label"><b>Dark surface</b><code>#222222</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#2b2b2b"></div><div class="swatch-label"><b>Dark quiet surface</b><code>#2B2B2B</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#393939"></div><div class="swatch-label"><b>Dark selection</b><code>#393939</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#f3f2ef"></div><div class="swatch-label"><b>Dark primary text</b><code>#F3F2EF</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#d4d3cf"></div><div class="swatch-label"><b>Dark action</b><code>#D4D3CF</code></div></div>
+      </div><p class="palette-note">Supporting ink: #555B61 · border: #D8D8D5 · focus border: #858D95. Colour is reserved for file and source meaning.</p>
+    </section>
+
+    <section class="section" aria-labelledby="type-title">
+      <div class="section-head"><h2 id="type-title"><span class="section-number">03</span>Typography</h2><p>One clear Windows sans-serif family throughout, including search, paths, counts, and dates. Numeric columns use tabular figures for alignment.</p></div>
+      <div class="type-panel"><div class="type-sample"><span class="small-label">Segoe UI Variable / Segoe UI</span><p class="big">Find the right record.</p><p class="medium">Pump station inspection report.pdf</p><p class="regular">Operations / Asset records / 2024</p><p class="path">N:\Operations\Asset records\2024\Pump station inspection report.pdf</p></div><div class="type-rules"><span class="small-label">Application scale</span><dl><div><dt>View title</dt><dd>21 px / semibold</dd></div><div><dt>Search</dt><dd>16 px / regular</dd></div><div><dt>Result name</dt><dd>14 px / semibold</dd></div><div><dt>Body and controls</dt><dd>13 px / regular</dd></div><div><dt>Metadata</dt><dd>12 px / regular</dd></div></dl><p>Mono has no default role in the interface. Keep long paths readable with tail elision and a full-path preview.</p></div></div>
+    </section>
+
+    <section class="section" aria-labelledby="screen-title">
+      <div class="section-head"><h2 id="screen-title"><span class="section-number">04</span>In the product</h2><p>A concept screen using the app’s navigation, search, results, and preview structure. Single-line rows show more relevant files without losing type or source.</p></div>
+      <div class="app-frame" role="img" aria-label="Concept whereisit desktop screen showing graphite and warm neutral search results">
+        <div class="app-body"><aside class="sidebar">
+          <div class="nav-item active"><svg><use href="#i-search"/></svg>Search</div><div class="nav-item"><svg><use href="#i-clock"/></svg>Recents</div><div class="nav-item"><svg><use href="#i-star"/></svg>Favorites</div><div class="nav-item"><svg><use href="#i-clock"/></svg>History</div><div class="nav-item"><svg><use href="#i-settings"/></svg>Settings</div>
+          <p class="nav-label">Sources</p><div class="filter-row"><span><i class="dot"></i>Local</span><span>8,412</span></div><div class="filter-row"><span><i class="dot network"></i>Network</span><span>24,806</span></div><div class="filter-row"><span><i class="dot sync"></i>OneDrive</span><span>6,730</span></div>
+          <p class="nav-label">File type</p><div class="filter-row"><span>Documents</span><span>12,308</span></div><div class="filter-row"><span>Spreadsheets</span><span>8,104</span></div><div class="filter-row"><span>PDFs</span><span>5,219</span></div>
+        </aside><div class="main-pane">
+          <div class="app-toolbar"><div class="search-mock"><svg><use href="#i-search"/></svg><span>pump station inspection</span></div><div class="icon-button"><svg><use href="#i-panel"/></svg></div></div>
+          <div class="meta-bar"><strong>34 results</strong><span>Sorted by relevance&nbsp;&nbsp;⌄</span></div>
+          <div class="results-card"><div class="result-grid results-head"><span>Name</span><span>Folder</span><span>Type</span><span>Size</span><span>Modified</span><span>Source</span></div>
+            <div class="result-grid result-row selected"><div class="file-cell"><svg class="row-glyph pdf" aria-hidden="true"><use href="#i-file"/></svg><div class="file-name"><span class="match">Pump station inspection</span> report.pdf</div></div><span class="folder-cell">…\Asset records\2024</span><span class="type-cell">PDF</span><span class="size-cell">2.4 MB</span><span class="date-cell">18 Sep 2024</span><span class="source-cell">Network</span></div>
+            <div class="result-grid result-row"><div class="file-cell"><svg class="row-glyph xls" aria-hidden="true"><use href="#i-file"/></svg><div class="file-name"><span class="match">Pump station inspection</span> checklist.xlsx</div></div><span class="folder-cell">…\Operations\Inspections</span><span class="type-cell">XLSX</span><span class="size-cell">184 KB</span><span class="date-cell">02 Jun 2024</span><span class="source-cell">Local</span></div>
+            <div class="result-grid result-row"><div class="file-cell"><svg class="row-glyph folder" aria-hidden="true"><use href="#i-folder"/></svg><div class="file-name"><span class="match">Pump station inspection</span> surveys</div></div><span class="folder-cell">…\Fieldwork\Survey archive</span><span class="type-cell">Folder</span><span class="size-cell">—</span><span class="date-cell">11 Mar 2024</span><span class="source-cell">OneDrive</span></div>
+            <div class="result-grid result-row"><div class="file-cell"><svg class="row-glyph" aria-hidden="true"><use href="#i-file"/></svg><div class="file-name">Annual <span class="match">pump station inspection</span> summary.docx</div></div><span class="folder-cell">…\Station 04\Reports</span><span class="type-cell">DOCX</span><span class="size-cell">512 KB</span><span class="date-cell">08 Jan 2024</span><span class="source-cell">Network</span></div>
+            <div class="result-grid result-row"><div class="file-cell"><svg class="row-glyph pdf" aria-hidden="true"><use href="#i-file"/></svg><div class="file-name">Electrical <span class="match">pump station inspection</span> notes.pdf</div></div><span class="folder-cell">…\Asset records\2023</span><span class="type-cell">PDF</span><span class="size-cell">1.1 MB</span><span class="date-cell">22 Nov 2023</span><span class="source-cell">Network</span></div>
+            <div class="result-grid result-row"><div class="file-cell"><svg class="row-glyph folder" aria-hidden="true"><use href="#i-folder"/></svg><div class="file-name"><span class="match">Pump station inspection</span> photos</div></div><span class="folder-cell">…\Fieldwork\Images</span><span class="type-cell">Folder</span><span class="size-cell">—</span><span class="date-cell">14 Jul 2023</span><span class="source-cell">OneDrive</span></div>
+            <div class="result-grid result-row"><div class="file-cell"><svg class="row-glyph xls" aria-hidden="true"><use href="#i-file"/></svg><div class="file-name"><span class="match">Pump station inspection</span> log 2023.xlsx</div></div><span class="folder-cell">…\Maintenance\Logs</span><span class="type-cell">XLSX</span><span class="size-cell">96 KB</span><span class="date-cell">20 Apr 2023</span><span class="source-cell">Local</span></div>
+            <div class="result-grid result-row"><div class="file-cell"><svg class="row-glyph" aria-hidden="true"><use href="#i-file"/></svg><div class="file-name"><span class="match">Pump station inspection</span> handover.docx</div></div><span class="folder-cell">…\Projects\Handover</span><span class="type-cell">DOCX</span><span class="size-cell">328 KB</span><span class="date-cell">09 Feb 2023</span><span class="source-cell">Network</span></div>
+            <div class="result-grid result-row"><div class="file-cell"><svg class="row-glyph pdf" aria-hidden="true"><use href="#i-file"/></svg><div class="file-name"><span class="match">Pump station inspection</span> drawings.pdf</div></div><span class="folder-cell">…\Engineering\Drawings</span><span class="type-cell">PDF</span><span class="size-cell">4.8 MB</span><span class="date-cell">15 Dec 2022</span><span class="source-cell">Network</span></div>
+          </div><div class="status-bar"><span>39,948 indexed items</span><span>Searches file and folder names</span></div>
+        </div><aside class="preview"><div class="preview-top"><span class="preview-label">Preview</span></div><span class="file-icon pdf">PDF</span><h3>Pump station inspection report.pdf</h3><p class="sub">PDF document</p><div class="badges"><span class="badge network">Network</span><span class="badge">2.4 MB</span></div><dl><div><dt>Modified</dt><dd>18 September 2024</dd></div><div><dt>Location</dt><dd>N:\Operations\Asset records\2024</dd></div><div><dt>Full path</dt><dd>N:\Operations\Asset records\2024\Pump station inspection report.pdf</dd></div></dl><div class="preview-actions"><span class="btn primary">Open file</span><span class="btn">Open folder</span></div></aside></div>
+        <span class="window-controls" aria-hidden="true"><span class="window-control"><svg viewBox="0 0 12 12"><path d="M1 6h10"/></svg></span><span class="window-control"><svg viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9"/></svg></span><span class="window-control close"><svg viewBox="0 0 12 12"><path d="m1.5 1.5 9 9m0-9-9 9"/></svg></span></span>
+      </div><div class="mock-caption"><span>Visual direction. Header controls are integrated in the Tk desktop app; row density and column fit vary with window size.</span><span>37 px rows · 9 visible results · dedicated Type and Source columns</span></div>
+    </section>
+
+    <section class="section" aria-labelledby="detail-title">
+      <div class="section-head"><h2 id="detail-title"><span class="section-number">05</span>Component details</h2><p>Small decisions make the new identity believable. These examples use the same visual tokens as the screen concept.</p></div>
+      <div class="component-grid"><div class="component"><span class="small-label">Search / focused</span><div class="sample field"><svg><use href="#i-search"/></svg>Search files…</div><p>16 px sans-serif text, a soft focus ring, and no bright underline.</p></div><div class="component"><span class="small-label">Actions</span><div class="sample sample-row"><span class="btn primary">Index now</span><span class="btn">Add folder</span></div><p>One filled primary action at a time. Secondary actions use a quiet outline.</p></div><div class="component"><span class="small-label">Filters</span><div class="sample sample-row"><span class="chip selected">Documents</span><span class="chip">PDFs</span><span class="chip">Folders</span></div><p>Selected state is clear through fill, border, and text weight.</p></div></div>
+    </section>
+
+    <section class="section" aria-labelledby="rules-title">
+      <div class="section-head"><h2 id="rules-title"><span class="section-number">06</span>Art direction rules</h2><p>A compact test for future screens, icons, and marketing materials.</p></div>
+      <div class="checklist"><div class="do"><h3>Use</h3><ul><li>Warm off-white space with fine graphite rules</li><li>Segoe UI, with a clear name-first reading order</li><li>Graphite for primary action, keyboard focus, and selection</li><li>Small outline icons and descriptive labels</li><li>Specific, plain-language guidance when a search is empty</li></ul></div><div class="avoid"><h3>Avoid</h3><ul><li>Monospace search, counters, status, or paths</li><li>Sage and saturated blue as brand accents</li><li>Glows, gradients, decorative dashboards, or heavy cards</li><li>Colour alone as the only selected or focused cue</li><li>Jargon that makes a simple file search feel technical</li></ul></div></div>
+    </section>
+    <footer>whereisit / Graphite Archive / 0.1.23. <a href="BRAND_GUIDE.md">Full spec and implementation map</a>.</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,64 @@
+# Whereisit — source manifest
+# version:    0.1.23
+# scope:      source
+# generated:  2026-12-09 11:50:37
+# files:      54
+# aggregate:  4c65834b1d7e999b144cd7c5dd4b2ef257a41c10c8e4c8b75f2ce584fdeb7dde
+#
+# Check a tree against this manifest:  python tools/check_manifest.py --manifest SOURCE_MANIFEST.txt
+# Format: <sha256>  <size>  <path>
+#
+ec3700e5cf2bbb526a5a7cee95f75f272d591931788c7c4320b6ad5cb0334817       3981  applog.py
+5067be2487901892bfa5935530eb7228d04cbbee17701854f59de0f7a3fe75ff       4139  assets/brand/app-icon-112.png
+d642f207bc72d24ecb9396b63c1e66057ba377c83094340e5ac95f611f322c41       3116  assets/brand/app-icon-128.png
+5ce0c8443d8298119c6694b8eb3e1cd41b20a75663ecfd739f2552fdce5fb6d5        599  assets/brand/app-icon-16.png
+2fe9d16b30cee9c71ee34bb60984abfdfbfa21127828dcb1203e1f9090395a00       1020  assets/brand/app-icon-24.png
+ea6cef33ddee59a8d9f14a80867bce59c89e3d1dfb8861f8a771815225a5230f       5254  assets/brand/app-icon-256.png
+ced73d10503a34cae15f648c474ef02940e2037c86ec1d6635f49349ffb2557e       1450  assets/brand/app-icon-32.png
+990fd1379db25e5696ecd0f2059482ddb03b3953e73c1a8c28b5dbeb912b20e7       1631  assets/brand/app-icon-40.png
+79435af6bd3ff32b4c1d75c8cfe8a77aa8171822ec03b7281377ba4d655cf136       1737  assets/brand/app-icon-48.png
+71e9f92f2980d2bacda142d354942d630869ad2948656074d49392bcdd2fa48f       2235  assets/brand/app-icon-56.png
+a28b82c26c32f9e48da2faf0fbd9b34bae328ad09389b3027532cff6f5221a53       2338  assets/brand/app-icon-60.png
+1d68399ec3e7b1924ddef63dd1346333ba1874f4e0bf64f0be476805de761667       2041  assets/brand/app-icon-64.png
+e9348fbaa9c4cb1da5ad92d5e67a1d36adf21392876a30f144fd4357f1d2ba2f       2329  assets/brand/app-icon-72.png
+4f5c2b78d30f525eff56c52b451907964c6cfd3778ac9f6a203af99aabc98b57       3055  assets/brand/app-icon-80.png
+0bb2c75ea939391d00e39fd79a342c2e07b7d82489d941d96d6e8571ad7f40b3       2593  assets/brand/app-icon-96.png
+8ef5d219fa7ce755e1255a1785dc655def2bbbca1e01f89751485bc81f99a797        258  assets/brand/app-icon-source.svg
+cbea37e113a30157f9db420bfb8f29507b3b478c3dc9bea3bc7633ed1de90ebe       3918  assets/brand/mark-112.png
+59dd20551178ae026cb8c09e9e12fac0155125fa49dd04c3a7242b62dfccf89e       2903  assets/brand/mark-128.png
+b1e0b10ca728366b907e702e1764a4d65d142db63ed0b5839e67133ce604b1df        617  assets/brand/mark-16.png
+c58a7c65e8d8eece4e4a50017047ffe9eca307e702c2ad2df98ccd6803122d3b        993  assets/brand/mark-24.png
+3197e1f88ac17c1eadcad123e93f2ffb3e0b5c3fc09ddf31e218fc18535337ee       4945  assets/brand/mark-256.png
+7dff35c64a7c0803f9c0c66f06792a97686efae33dadd76652e7354f64596daa       1431  assets/brand/mark-32.png
+ce82875d2550a8d95cef9ab130a02708b3d52e38967f2c06ebcd4854b32898f1       1601  assets/brand/mark-40.png
+298055d4edc504c61f91bd503ad24152cb1cc1773c931175a9af971e026276d3       1719  assets/brand/mark-48.png
+917c0de555818ac8857e86cd0da67b7bded027fa2c49e010b072ea72169c1923       2271  assets/brand/mark-56.png
+78ea1d332c463d0f08801c681bc3dd7b8e1dad40de0caa9a0bbe2975790adf94       2287  assets/brand/mark-60.png
+7879d4f7a5af73295db4370dc208b40d4b00c608c390eaf624b8f50c1f5f408f       2015  assets/brand/mark-64.png
+bfc67c21d4055ede98429ac59a468ba2e412320b87307b52048d8b72ed64b7c3       2191  assets/brand/mark-72.png
+446ae8c2ee6a2fa6604c9c9de9f496b1e00cfa9246929488321fd7755ddcffbd       3034  assets/brand/mark-80.png
+8bc788dfb7f2aa9a1097e55be3635449a42a0ab9cb6a4d3c52d27f0b11e29675       2487  assets/brand/mark-96.png
+8ef5d219fa7ce755e1255a1785dc655def2bbbca1e01f89751485bc81f99a797        258  assets/brand/mark-reversed.svg
+bbd64c7b068d623aa21f80a2bdb25c1caae78d11f15ae6ef78a14f7574c16a39        258  assets/brand/mark-source.svg
+bdd463aae8fc706301de6de489ac8429b3ccfbdee8cdf30dc18d647910ff5025    2810988  assets/fonts/tabler-icons.ttf
+bb708e7dd4c6ec7fb37a2a663ebe9d8b97610e3fa2107ca09e5d61f3cf85b07c      17944  assets/icon.ico
+62cf62e1d6d42e679c40fe9709d0879f93223fb9c7a477ccfe6d66a0b4ca02fb       2871  build.bat
+d0dc6a931efbcd7072f66393cddd52b187deac79186d86052014fba52b2fbb91       1963  build.spec
+d997702ba0ca2e60bf0a734b3dbce1f5a7bb706f09a1c52dbf4675ace575da82      55951  database.py
+20c2337b8041ea0e2519a1ad8592cfeb8cee3e85a23e2c0fdd19dc4aab23bb94      43852  fluent.py
+1d79fa5f44035105f2370174a0b653da588b1fd946744a8bdcd2b701ec2f4359       9779  icons.py
+c5d70f41d7e87027f54f8f984293833419b707988f8fd5402abbfd86b63ef2b2      17269  indexer.py
+ee7d07afc9756140b68baf4b1d3ee9b981df93a159da53fbbee111bd5c3d5014      46623  indexes.py
+8fee9af721cbc0a38e5f1636d81fc9b48e919b3f57758cafab078690bdf76e92     144920  main.py
+5764a2614165d69e78ee76152ed197f9ff3a7a3b528034dc683eb121990efeeb       2469  onedrive.py
+59ddb1b0258e0cf2165d49e1055807f9ad20aa81498cf4ec69a445cb3d576635       1746  requirements.txt
+24a23686212256e9b258d2a47e61c8f79c263b4f7429004c07da5f0eddde072a      40892  results_list.py
+a1c00667a401d9fb2f757f98039055b3a9d30430c3af780685086687ebc4a152       3782  setup_locations.py
+d927d09142d1fcbef45d5206fc54f361265dc337e5bedc0f1fb27970ecb061f2       1918  sources.py
+543479642ad41335503386af33f3b6f64e0a0c67faeaa6fee558201dd0643a66       4126  store.py
+66ba25a69ca4d68d696b7097ce4411e7b6a427ed561ac0c130c9d127109677e3      13161  theme.py
+4ad0c470a8af11b4ad4e7b25f90c0523fe8294d32693059575e28ed6bfd376e0        104  version.py
+788fa8a8037d6d5fcaac1d613c65d07bab1d7869309cdff04a3c83bae1e1db3d      27993  views.py
+3889cf8e284ce7f3d5b6685a183d859bc49d3c652003f1f071b5f6e68d43c1ec       7118  watcher.py
+5bc2b169fc940bccdf0834c856eb9b6826e4c6a430a25d48e81f32578430c0bd      28235  widgets.py
+d05bc801b8c2a9473eb383048b84e8a71bfea2c9a339e533c091a8c6b8420705      15207  window_frame.py

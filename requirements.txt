@@ -1,0 +1,27 @@
+# Build tool — creates the Windows EXE. This is the only third-party component;
+# the application itself runs on the Python standard library alone.
+#
+# Pinned exactly on purpose. Do not lower.
+#
+#   * PyInstaller < 6.22.1 is affected by GHSA-9fxf-4qw3-ghmr (high, CVSS 7.8):
+#     a local user can spoof the _PYI_* / _MEIPASS2 environment variables so that
+#     a one-file, elevated frozen executable loads code from a directory of their
+#     choosing. Whereisit runs unelevated, so the advisory's precondition does not
+#     apply — the pin keeps it that way and prevents a vulnerable build tool being
+#     pulled in silently. Vulnerability check performed 21/09/2026.
+#
+#   * 6.22.1 fixed that advisory but introduced a spurious launch failure: its new
+#     parent-process validation does not recognise Windows junctions, so a onefile
+#     executable started through a junctioned or redirected path (a folder reached
+#     via mklink /J, or a redirected profile folder) exits with
+#     "Security validation failure: parent process has different executable!"
+#     (upstream #9507). 6.22.2 fixed the junction case; 6.22.3 then limited the
+#     validation to processes running with elevated privileges (upstream #9520) —
+#     which is the scope of the original advisory, and means an unelevated
+#     application such as this one is no longer affected by that class of false
+#     positive at all. 6.22.3 also fixes the RAMDISK regression in 6.22.2 (#9510)
+#     and allows nested sub-processes (#9513), so it is the version pinned here.
+#
+# Advisory and upstream changelog rechecked 2026-10-21 for this release.
+# Verify before bumping: https://pyinstaller.org/en/stable/CHANGES.html
+pyinstaller==6.22.3

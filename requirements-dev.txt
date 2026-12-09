@@ -1,0 +1,13 @@
+# Developer tooling only — never part of the application or of its build.
+#
+# Whereisit's runtime uses the Python standard library alone, and the only
+# build-time dependency is the pinned PyInstaller in requirements.txt. A linter
+# is neither, so it lives here rather than there.
+#
+# Install for the developer tool, never for a build:
+#     python -m pip install --user -r requirements-dev.txt
+#     python -m ruff check .
+#
+# Pinned exactly so a lint result is reproducible; bump deliberately, the same
+# way requirements.txt is treated.
+ruff==0.16.9

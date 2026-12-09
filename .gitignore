@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyw
+
+# PyInstaller build artefacts
+build/
+dist/
+*.spec.bak
+
+# Runtime data (stored in ~/.whereisit, not the project)
+*.db
+*.db-wal
+*.db-shm
+
+# Virtual environments
+.venv/
+venv/
+env/
+.build-venv/
+.docx-venv/
+.pptx-venv/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Developer tooling (see ruff.toml / requirements-dev.txt) — not part of the app
+.ruff_cache/
+
+# Local build scaffolding (not part of the release)
+.guide-build/
+
+# Build logs — transient output of build.bat, never part of the source package
+build_log*.txt

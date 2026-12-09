@@ -1,0 +1,30 @@
+# Ruff configuration for Whereisit — developer tooling only.
+#
+# Whereisit ships on the Python standard library alone, and its only build-time
+# dependency is the pinned PyInstaller in requirements.txt. A linter is neither,
+# so it is deliberately kept out of that file. Developer tools live in
+# requirements-dev.txt instead.
+#
+# Install and run (from the project root):
+#     python -m pip install --user -r requirements-dev.txt
+#     python -m ruff check .              # lint
+#     python -m ruff check . --fix        # apply the safe fixes
+#
+# This file is outside the source manifest scope in tools/make_manifest.py, so
+# editing it never changes SOURCE_MANIFEST.txt's aggregate hash.
+
+target-version = "py311"
+line-length = 100
+
+[lint]
+# The pycodestyle blank-line rules ("E3") are still preview-gated in this Ruff
+# release, so preview is enabled: the rules we fixed are then also the rules we
+# enforce. requirements-dev.txt pins the exact Ruff version, so the preview set
+# cannot drift underneath us.
+preview = true
+# E/W = pycodestyle, F = pyflakes (unused imports and variables, undefined names).
+# Deliberately NOT enabled: bugbear (B), isort (I) and the rest of the plugin
+# families — they invite semantic changes, and this config exists to keep the
+# tree clean, not to re-style it. E402 stays on: the few deliberately late
+# imports carry an explicit `# noqa: E402` comment with the reason.
+select = ["E1", "E2", "E3", "E4", "E5", "E7", "E9", "F", "W"]
