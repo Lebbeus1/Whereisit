@@ -49,7 +49,7 @@ See the [quick start](../README.md) for source and portable builds.
 
 Click **Add folder** in the header, or open **Settings** in the sidebar, where you can add a folder/drive, a UNC network path (e.g. `\\server\share`), or detect OneDrive folders.
 
-Mapped network drives (for example `Z:\Team`) are detected automatically even when
+Mapped network drives (for example `Z:\Example`) are detected automatically even when
 added through **Add folder**. Their location type, result/preview badges and
 favorites show **Network**; files stored on a local drive show **Local**.
 The **Network** source filter includes mapped drives as well as UNC shares.
@@ -76,8 +76,8 @@ Index refresh starts when you request it. **Activity → Refresh now** runs the
 same incremental pass. Activity shows that automatic refresh is planned for a
 future build.
 
-Guided setup shows a scale reference: a synthetic **database-writing** test on the
-development PC took approximately **1m 16s for 2 million**, **1m 55s for 3 million**,
+Guided setup shows results from a synthetic **database-writing** benchmark.
+Writing the generated entries took approximately **1m 16s for 2 million**, **1m 55s for 3 million**,
 and **2m 33s for 4 million** entries. Those figures exclude finding the files and
 folders. A first scan can take much longer, especially on network drives; it has no
 reliable completion-time estimate before the directory tree has been walked. The
@@ -141,13 +141,11 @@ re-sorts every match, not just the rows currently on screen.
 
 ## OneDrive / SharePoint Setup
 
-Whereisit can index SharePoint document libraries that you have synced locally via **"Add shortcut to OneDrive"** — no app registration, no sign-in, and no cloud API required.
+If you can browse a SharePoint folder in Windows File Explorer, choose
+**Add folder** in Whereisit, select the folder and press **F5**. OneDrive
+handles sync and sign-in. An online-only file may need a connection to open.
 
-1. In your SharePoint document library, click **⚙ → Add shortcut to OneDrive**. The library appears as a subfolder of your local OneDrive directory (e.g. `C:\Users\You\OneDrive - Example\Marketing Documents`); Windows syncs the file metadata automatically, so the files themselves do not need to download.
-2. In Whereisit, open **Manage index locations** (**Add folder** → **Detect OneDrive…**), pick the sync root and add it. Enable **"Show individual SharePoint library subfolders"** to add one library instead of the whole OneDrive root.
-
-Fuller walkthrough — prerequisites, both sync options and troubleshooting — in
-`SHAREPOINT_ONEDRIVE_SETUP.md`.
+For setup and troubleshooting, see the [OneDrive and SharePoint guide](SHAREPOINT_ONEDRIVE_SETUP.md).
 
 ---
 

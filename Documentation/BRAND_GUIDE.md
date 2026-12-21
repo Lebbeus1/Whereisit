@@ -104,9 +104,8 @@ icons only.
 
 ## Logo and graphic language
 
-The daily application workspace shows a compact logo and wordmark above sidebar navigation. The
-identity board uses **Slash + dot**, direction E from the [Subframe logo directions](https://app.subframe.com/48bd550a8784/design/d0903679-1a4a-4377-93c2-235099fe9e84/edit):
-two leaning slabs and a dot suggesting a path to the answer. Use the graphite
+The sidebar pairs the Whereisit wordmark with the **Slash + dot** symbol.
+The symbol consists of two leaning slabs and a dot. Use the graphite
 and grey vector on light backgrounds and its warm-paper reversal on dark backgrounds. The wordmark
 is **whereisit** in lowercase sans-serif, with no mixed capitals or acronym.
 The transparent identity vectors are `assets/brand/mark-source.svg` and

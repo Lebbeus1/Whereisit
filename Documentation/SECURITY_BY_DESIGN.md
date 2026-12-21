@@ -18,18 +18,14 @@ locally synced OneDrive/SharePoint folders.
 The application builds a local SQLite index of filesystem metadata so search can
 be fast without reading file contents or calling a cloud search API.
 
-## 2. Problem Statement and Business Need
+## 2. What Whereisit indexes
 
-Many teams work with long-lived records spread across network drives, department and
-project folders, and locally synced OneDrive/SharePoint libraries; finding historic design
-records, decisions, drawings, trackers or reports is slow and leans too often on institutional
-memory, while installing another indexing tool raises procurement and supply-chain questions.
-Whereisit answers this with a local-first index of file metadata — a snapshot of
-user-selected locations, searchable instantly by name and path — keeping indexed data local to
-the user's machine, reading no file contents and keeping the source and the build inspectable.
+Whereisit searches filenames and paths across folders you select, including
+local folders, accessible network shares and locally synced libraries. The
+index stores metadata on your device. It can show names and paths even after
+the original files become unavailable.
 
-The full user-facing rationale is in the root [README](../README.md); the user guide is
-[USER_GUIDE.md](USER_GUIDE.md).
+For setup and usage, see the [README](../README.md) and [user guide](USER_GUIDE.md).
 
 ## 3. Security Summary
 

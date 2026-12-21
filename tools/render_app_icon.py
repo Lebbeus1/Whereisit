@@ -1,8 +1,7 @@
-"""Export the Subframe Slash + dot mark and Windows app icon variants.
+"""Export the Whereisit Slash + dot mark and Windows app icon variants.
 
 Pillow is needed only when regenerating assets; the application remains
-standard-library-only at runtime. The geometry matches direction E in the
-whereisit Subframe logo directions page (24 x 24 viewBox).
+standard-library-only at runtime. The mark uses a 24 x 24 viewBox.
 """
 from __future__ import annotations
 
@@ -25,7 +24,7 @@ SIZES = (256, 128, 96, 64, 48, 32, 24, 16)
 SIDEBAR_SIZES = (40, 56, 60, 72, 80, 112)
 SCALE = 64
 
-# Two leaning slabs and a dot, in the exact proportions of Subframe direction E.
+# Two leaning slabs and a dot in the source SVG coordinate system.
 SLABS = (
     ((2, 5), (6.5, 5), (9.5, 19), (5, 19)),
     ((8.5, 5), (13, 5), (16, 19), (11.5, 19)),

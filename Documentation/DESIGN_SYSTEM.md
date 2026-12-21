@@ -64,7 +64,7 @@ Search and Recents share the results canvas. A header click re-queries the datab
 
 ### Brand assets
 
-The transparent Slash + dot brand mark follows direction E in the [Subframe logo directions](https://app.subframe.com/48bd550a8784/design/d0903679-1a4a-4377-93c2-235099fe9e84/edit). Its light and reversed vectors are stored in `assets/brand/mark-source.svg` and `mark-reversed.svg`. The Windows app uses the reversed symbol's warm off-white first stroke and dot, with a neutral gray second stroke, from `assets/brand/app-icon-source.svg`. `tools/render_app_icon.py` exports the mark PNGs, app-icon PNGs and `assets/icon.ico`. The sidebar renders the mark and wordmark in the current theme.
+The **Slash + dot** mark has a [light version](../assets/brand/mark-source.svg) and a [reversed version](../assets/brand/mark-reversed.svg). The Windows app uses the reversed symbol's warm off-white first stroke and dot, with a neutral gray second stroke, from `assets/brand/app-icon-source.svg`. `tools/render_app_icon.py` exports the mark PNGs, app-icon PNGs and `assets/icon.ico`. The sidebar renders the mark and wordmark in the current theme.
 
 ## Resize interactions (0.1.20)
 

@@ -1,7 +1,7 @@
 # Whereisit — Performance Plan
 
 Historical options and implementation results for making the app fast at scale.
-The newest measurements below use a real synthetic **4,000,000-row SQLite index**.
+The newest measurements below use a synthetic **4,000,000-row SQLite index**.
 The older tiers further down are proposals unless their implementation is
 explicitly recorded.
 
@@ -116,8 +116,7 @@ Validation: database, real-directory indexer, app UI, row-cap/virtualization and
 performance regression suites pass. The performance suite checks bounded SQLite
 work rather than brittle wall-clock thresholds, plus paging, filters, transaction
 rollback, deletion/FTS consistency, no-op updates, startup under a writer lock,
-incremental directory diffs and interrupted enumeration. Changed Python files
-pass Ruff. Repository-wide lint still has unrelated pre-existing findings.
+incremental directory diffs and interrupted enumeration.
 
 ### Remaining limits
 
@@ -132,24 +131,23 @@ pass Ruff. Repository-wide lint still has unrelated pre-existing findings.
   a cold disk/OS cache, antivirus and one-file EXE extraction have distinct costs.
   Existing full integrity checking remains in the background.
 - Four-million-row synthetic results do not establish zero latency on every
-  machine or a bound for every query. Real SMB crawl and packaged cold-start
-  measurements on the representative test device remain necessary.
+  machine or a bound for every query. Measure network scans and packaged
+  startup times separately on each system.
 
-Everything below is sized from measurement, not intuition. Benchmarks were run
-against a synthetic 1,000,000-row index built with the app's own schema and query
-paths; figures extrapolate roughly ×3 for the target device's 3M. Several plausible
-"big wins" measured small — those are listed with their real numbers too.
+The following historical estimates extrapolate from a synthetic one-million-row
+index to a three-million-row example. Storage speed, cache state and query
+selectivity can change the results.
 
 ## Targets (the budget to hold every change against)
 
-| Interaction | Target | Today at 3M (est.) |
+| Interaction | Target | Historical estimate for 3 million rows |
 |---|---|---|
-| Keystroke → results (typed query) | < 100 ms | short queries can scan the full index; observed UI hang at 3M |
+| Keystroke → results (typed query) | < 100 ms | short queries can scan the full index and delay results |
 | Switching modules (Search/Settings/Activity) | < 50 ms | ok after the counts cache |
 | Browse with empty box (Recents / one source) | < 150 ms | **~0.6 s** (unindexed sort) |
 | Sidebar panel numbers after a query change | < 300 ms background | ~0.8 s background |
 | Cold start → window visible | < 1.5 s | unknown (unpack unmeasured) |
-| Full re-index of 3M | as short as the media allows | minutes–tens of minutes |
+| Full re-index | as short as the media allows | minutes–tens of minutes |
 
 ## Tier 1 — same-day wins, no risk (recommended first)
 
@@ -157,12 +155,12 @@ paths; figures extrapolate roughly ×3 for the target device's 3M. Several plaus
    Set 256–512 MB so SQLite reads the index through the OS page cache with no
    syscall or copy per page. Measured ~neutral on a *warm* cache here (0.200 →
    0.198 s), which is expected; the win is on **cold pages and large tables**, so
-   measure it on the representative test device with a cold file cache. One line, zero risk.
+   measure with a cold file cache on the system being tested.
 2. **Index the browse/Recents sort: `CREATE INDEX files(modified DESC)`**.
    `recent_files` does `ORDER BY modified DESC` with no index — a sort of every
    row, measured **0.200 s/1M → 0.035 s with the index** (5.7×, and it stays flat
    as the index grows). The index built in **0.6 s/1M**. This is the empty-box
-   Browse path the user clicks constantly. Note: indexes are not schema
+   Browse path. Note: indexes are not schema
    *columns*, so the metadata-only schema is unaffected.
 3. **`CREATE INDEX files(source)`** — `source_counts` currently scans everything
    (0.061 s/1M, fine, but it runs on every query change); the index makes it
@@ -174,12 +172,12 @@ paths; figures extrapolate roughly ×3 for the target device's 3M. Several plaus
 5. **`PRAGMA optimize` after a pass**: lets SQLite refresh its
    own statistics so the planner picks the right index automatically as the data
    drifts.
-6. **Warm the sidebar panels at idle.** The first panel computation on 3M costs
+6. **Warm the sidebar panels at idle.** The first panel computation at this scale costs
    seconds in the background; trigger it once, shortly after the window is up, so
    the number is simply *there* when the user looks. (Cache work already landed;
    this hides the first computation rather than repeating it.)
 
-## Tier 2 — indexing throughput (the 3M pass)
+## Tier 2 — indexing throughput
 
 7. **Parallel walking.** The walk is I/O-bound; one scan per root across a small
    thread pool (`os.scandir` per worker, one writer thread) is the standard
@@ -190,8 +188,8 @@ paths; figures extrapolate roughly ×3 for the target device's 3M. Several plaus
    the incremental diff makes the next pass cheap, and "rebuild index" already
    exists as the recovery path.
 9. **Skip re-stat of untouched directory trees.** Track each folder's own mtime;
-   when it is unchanged, its children cannot have changed names. Cuts the per-pass
-   I/O dramatically on the network drives where most of the 3M lives.
+   when it is unchanged, its children cannot have changed names. This may reduce
+   network I/O on repeated scans. Verify behaviour on each filesystem.
 10. **Watcher event coalescing per directory.** Already debounced per root; adding
     a per-directory key avoids re-walking a subtree when a build tool touches
     thousands of files in one folder.
@@ -201,7 +199,7 @@ paths; figures extrapolate roughly ×3 for the target device's 3M. Several plaus
 11. **USN Journal / MFT enumeration** — a journal-based enumeration technique:
     read `$UsnJrnl` (`FSCTL_READ_USN_JOURNAL`, or `FSCTL_ENUM_USN_DATA` for the
     whole MFT) to enumerate or track changes with **zero directory walking**.
-    A 3M-file crawl becomes seconds, and change tracking becomes exact.
+    Measure enumeration time and verify change tracking before adopting it.
     **Blocked by the no-admin design**: it needs a handle to the *volume*,
     i.e. administrator rights. Options if ever wanted: (a) an optional helper
     service with its own security review, (b) accept admin for an optional mode,
@@ -262,8 +260,7 @@ in the Sources block.
    buffer: measured **2× faster on a cold HDD walk (54.7 s → 27.8 s)**, with
    most of the win in `FindNextFileW`.[1] But an earlier benchmark on a *warm
    SSD* measured it as a *loss* (≈0.95 s → ≈1.45 s).[4] Verdict: a per-volume,
-   measure-first option — likely a win on the network shares where most of the
-   3M live, likely neutral-to-negative on NVMe.
+   measure-first option. Compare network storage and local SSDs separately.
 21. **NtQueryDirectoryFileEx / GetFileInformationByHandleEx.** Both let the
    caller supply a large buffer (64 KB+) and can return file IDs and timestamps
    per entry in the same call, cutting per-file round trips,[2][3] and the
@@ -320,13 +317,12 @@ behaviour change** (the security posture held; the suites passed):
    (cache raised 32→64 MB at the same time).
 2. ✅ **`files(modified DESC)` + `files(source, modified DESC)` indexes** — built
    idempotently in a background thread at startup (first build 1.4 s per 1M
-   rows; ~4 s at 3M, once). Indexes are not schema *columns*: the metadata-only
+   rows; about 4 s for three million rows, once). Indexes are not schema *columns*: the metadata-only
    design is untouched and verified. **Measured: browse/Recents 0.150 → 0.028 s
    per 1M rows (5.4×); per-source 0.157 → 0.014 s (11×).**
 3. ✅ **FTS5 `optimize`** after the session's first completed index run.
 4. ✅ **`PRAGMA optimize`** after a completed index run so the planner keeps fresh
-   statistics. It was moved off the UI thread after a 3M-item installation
-   exposed a slow shutdown.
+   statistics. It runs off the UI thread so database maintenance does not delay shutdown.
 6. ✅ Sidebar warmth was already in place (counts computed off-thread at build
    with the cache from the earlier pass); no change needed.
 
@@ -339,8 +335,7 @@ measurement round. Tier 3 remains a deliberate design decision (items 11–15, 2
 
 ## Search responsiveness follow-up (2026-10-08)
 
-The representative test device exposed two UI-thread waits that the 1M-row query benchmarks did
-not cover. The first one or two typed characters use the correct LIKE fallback,
+The synthetic query benchmark did not cover two sources of UI delay. The first one or two typed characters use the correct LIKE fallback,
 but its full-table count and sort were run by Tk. Closing also waited for the
 indexer and ran `PRAGMA optimize` on Tk, potentially waiting for a database lock.
 
@@ -350,8 +345,7 @@ result reaches Tk. Sidebar counts are also cancelled when superseded. Closing
 signals the indexer and watcher and destroys the window without a join or
 database maintenance; `PRAGMA optimize` runs after a completed index pass.
 The existing UI and database suites cover the async flow, cancellation, and
-nonblocking close. End-to-end latency on the actual 3M-item work index still
-needs measurement.
+nonblocking close. Measure end-to-end latency separately from SQL execution time.
 
 ## What NOT to do
 
@@ -367,7 +361,7 @@ needs measurement.
 Add `tools/bench.py`: generates a synthetic index of N rows (the schema and query
 paths used here already), times a fixed menu of interactions, and prints a table.
 Every perf claim — including the ones in this document — should be reproducible
-by running it on the machine that feels slow. Suggested order of work: Tier 1 →
+by running it on the system being tested. Suggested order of work: Tier 1 →
 Tier 2 → re-measure → Tier 4 stopwatch → revisit Tier 3 only if the numbers say
 so.
 ## Sources
