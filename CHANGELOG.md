@@ -2,7 +2,7 @@
 
 All notable changes to Whereisit are recorded here, newest first.
 
-## 0.1.24 (unreleased)
+## 0.1.24 (2026-12-21)
 
 - Folder previews keep their item counts when availability checks finish. Counts
   use the selected index and exclude neighbouring folders with similar names.

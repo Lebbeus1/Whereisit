@@ -13,6 +13,16 @@ still requires access to the original location or a mapped copy.
 
 ## Try it on Windows 10 or 11
 
+**[Download Whereisit 0.1.24 for Windows x64](https://github.com/Lebbeus1/Whereisit/releases/download/v0.1.24/Whereisit-0.1.24-windows-x64.zip)** · [Release notes and SHA-256 checksum](https://github.com/Lebbeus1/Whereisit/releases/tag/v0.1.24)
+
+Extract the ZIP and open `Whereisit.exe`. Python is included. This build is unsigned,
+so Windows may display a warning.
+
+1. Choose **Add folder** and select a small folder you know well.
+2. Click **Update index** or press **F5**. Repeat this when files change.
+3. Type part of a filename. Filter by source or file type and select a result for details.
+4. Double-click a result to show it in Explorer. Right-click to copy its path or add it to Favorites.
+
 **From source** — Install Python 3.11 or later with Tk support. Download and extract the
 source, open a terminal in the folder containing `main.py`, then run:
 
@@ -22,15 +32,6 @@ python main.py
 
 The app uses the Python standard library. No account, package installation or administrator
 rights are needed to run it from source.
-
-**Portable app** — When a Windows build is available under
-[Releases](https://github.com/Lebbeus1/Whereisit/releases), extract the Windows ZIP and
-open `Whereisit.exe`. It includes Python. The 0.1.24 candidate is unsigned.
-
-1. Choose **Add folder** and select a small folder you know well.
-2. Click **Update index** or press **F5**. Repeat this when files change.
-3. Type part of a filename. Filter by source or file type and select a result for details.
-4. Double-click a result to show it in Explorer. Right-click to copy its path or add it to Favorites.
 
 ## What gets indexed?
 
