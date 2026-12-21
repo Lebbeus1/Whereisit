@@ -748,7 +748,7 @@ class PreviewPane:
             opens_row.row.pack_forget()
         items_row = self.rows["Items"]
         if is_dir:
-            items_row.set(extra.get("items") or "counting…")
+            items_row.set(extra.get("items") or row.get("_folder_items") or "counting…")
             items_row.row.pack(fill=tk.X, pady=t.px(3))
         else:
             items_row.set("—")

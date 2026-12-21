@@ -252,10 +252,16 @@ check("preview shows the selected row", app.preview.row is app.results.rows[0], 
 folder_idx = next(i for i, r in enumerate(app.results.rows) if r["is_dir"])
 app.results._select(folder_idx)
 root.update()
-time.sleep(0.5)
-root.update()
-check("folder preview counts its contents",
-      "items" in app.preview.rows["Items"].val_lbl.cget("text"), True)
+items_label = app.preview.rows["Items"].val_lbl
+deadline = time.monotonic() + 5
+while items_label.cget("text") == "counting…" and time.monotonic() < deadline:
+    root.update()
+    time.sleep(0.01)
+summary = items_label.cget("text")
+check("folder preview counts its contents", summary.startswith("2 items"), True)
+# Reproduce the late availability repaint independently of worker scheduling.
+app.preview.show(app.results.selected_row())
+check("availability repaint preserves folder summary", items_label.cget("text"), summary)
 # The CI virtual display may be too narrow for a preview. Force only the
 # width decision while checking the toggle; responsive width is checked above.
 original_preview_fits = app._preview_fits

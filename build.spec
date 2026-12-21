@@ -6,8 +6,11 @@ Build command (run from the project directory):
     pyinstaller --clean build.spec
 
 The build helper uses the versioned destination in build.bat, for example
-dist/Whereisit-0.1.23/Whereisit.exe.
+dist/Whereisit-0.1.24/Whereisit.exe.
 """
+
+from pathlib import Path
+from zipfile import ZipFile
 
 block_cipher = None
 
@@ -49,6 +52,19 @@ a = Analysis(
     noarchive=False,
 )
 
+# PyInstaller can enumerate bootstrap modules in a different order across
+# environments. Keep their bytes and metadata, with a stable ZIP directory.
+for dest, source, _kind in a.datas:
+    if dest == "base_library.zip":
+        archive = Path(source)
+        with ZipFile(archive) as src:
+            entries = [(item, src.read(item)) for item in sorted(
+                src.infolist(), key=lambda item: item.filename)]
+        with ZipFile(archive, "w") as out:
+            for item, data in entries:
+                out.writestr(item, data)
+        break
+
 pyz = PYZ(a.pure, a.zipped_data, cipher=block_cipher)
 
 exe = EXE(
@@ -62,7 +78,7 @@ exe = EXE(
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
-    upx=True,            # Compress with UPX if available (smaller EXE)
+    upx=False,           # Do not depend on a machine-local UPX installation.
     upx_exclude=[],
     runtime_tmpdir=None,
     console=False,       # No terminal window

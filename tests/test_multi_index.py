@@ -179,6 +179,8 @@ ext_path = make_index(os.path.join(root, "example.db"), [
 entry, error = indexes.add_index(ext_path, "Example Inventory")
 check("accepted", error, None)
 check("friendly name", entry and entry["name"], "Example Inventory")
+check("read-only preview uses snapshot", indexes.folder_summary(
+    entry["id"], r"\\server\share\Example"), (2, 50))
 check("registry exists", os.path.exists(indexes.registry_path()), True)
 with open(indexes.registry_path(), encoding="utf-8") as fh:
     saved = json.load(fh)
@@ -203,6 +205,15 @@ check("primary row still annotated", {r["index_name"] for r in out["rows"]},
       {"Primary index"})
 
 print("\n== 4. global ordering and pagination ==")
+fresh_scenario("folder-boundaries")
+seed_primary([
+    ("one", r"C:\a_%\one", 12, 1, 0, "local"),
+    ("two", "C:/a_%/nested/two", 15, 1, 0, "local"),
+    ("other", r"C:\a_% backup\other", 18, 1, 0, "local"),
+    ("wild", r"C:\abc\wild", 19, 1, 0, "local"),
+])
+check("folder boundary and literal wildcard characters",
+      indexes.folder_summary("primary", r"C:\a_%"), (2, 27))
 root = fresh_scenario("paging")
 primary_rows = [
     (f"item_{i:02d}.txt", f"C:/primary/item_{i:02d}.txt", 100 + i, 500 - i, 0, "local")

@@ -765,6 +765,21 @@ def _set_page(out, rows, limit, offset, total):
     out["has_more"] = more
 
 
+def query_folder_summary(conn: sqlite3.Connection, path: str) -> tuple[int, int]:
+    """Count descendants only, including paths stored with forward slashes."""
+    if not path:
+        return (0, 0)
+    prefix = os.path.normpath(path).rstrip("\\/") + "\\"
+    patterns = [_escape_like(p) + "%" for p in (prefix, prefix.replace("\\", "/"))]
+    row = conn.execute(
+        "SELECT COUNT(*), COALESCE(SUM(size), 0) FROM files "
+        "WHERE (path LIKE ? ESCAPE '\\' OR path LIKE ? ESCAPE '\\') "
+        "AND path NOT IN (?, ?)",
+        (*patterns, prefix, prefix.replace("\\", "/")),
+    ).fetchone()
+    return int(row[0]), int(row[1])
+
+
 def folder_summary(path: str) -> tuple[int, int]:
     """
     (descendant count, total bytes) under `path`, cached per folder.
@@ -778,22 +793,9 @@ def folder_summary(path: str) -> tuple[int, int]:
     cached = _folder_cache.get(key)
     if cached is not None:
         return cached
-    pattern = _escape_like(os.path.normpath(path)) + "%"
+    conn = get_connection()
     try:
-        conn = get_connection()
-    except Exception:
-        log.exception("folder_summary could not open the index database")
-        return (0, 0)
-    try:
-        row = conn.execute(
-            "SELECT COUNT(*), COALESCE(SUM(size), 0) FROM files "
-            "WHERE path LIKE ? ESCAPE '\\' AND path <> ?",
-            (pattern, path),
-        ).fetchone()
-        result = (int(row[0] or 0), int(row[1] or 0))
-    except Exception:
-        log.exception("folder_summary failed for %s", path)
-        result = (0, 0)
+        result = query_folder_summary(conn, path)
     finally:
         conn.close()
     if len(_folder_cache) > 512:

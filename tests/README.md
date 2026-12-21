@@ -6,6 +6,7 @@ No pytest required (nothing here needs a test runner or a network).
 
 ```bat
 cd tests
+python test_erase.py        :: isolated data removal and snapshot preservation
 python test_database.py     :: SQLite layer: queries, paging, schema/format gate
 python test_multi_index.py  :: additional read-only indexes, global paging, mappings
 python test_indexer.py      :: a real index run over a real folder tree
@@ -23,6 +24,7 @@ python test_simple_list.py   :: history/list rows, selection and scrolling
 
 | Suite | Covers |
 |---|---|
+| test_erase.py | Confirmed deletion removes the registry and rotating logs while preserving snapshots and unrelated files |
 | `test_database.py` | Short-query LIKE fallback, wildcard escaping, SQL-side ordering, paging, source + kind filters, error surfacing, legacy/plain-table format migration |
 | `test_multi_index.py` | Read-only external indexes, registry persistence, cross-index global paging/sorting, source + index filters, duplicates, invalid/unavailable databases, WAL snapshots, offline paths and explicit prefix mappings |
 | `test_indexer.py` | Walking a real tree, skipped-path accounting, source tagging, log output |

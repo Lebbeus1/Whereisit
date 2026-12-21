@@ -421,18 +421,6 @@ class LocationsPanel:
         if index_id and self.on_remove_index:
             self.on_remove_index(index_id)
 
-    def clear_after_wipe(self):
-        """Reset the panel without querying the database it just deleted."""
-        self.tree.delete(*self.tree.get_children())
-        self.btn_remove.set_disabled(True)
-        self._show_locations(False)
-        self.info_lbl.configure(text="No index — press “Index now” to build one.")
-        try:
-            self.index_tree.delete(*self.index_tree.get_children())
-        except tk.TclError:
-            pass
-        self._set_index_buttons(None)
-
     def _on_select(self, _e=None):
         self.btn_remove.set_disabled(not self.tree.selection())
 

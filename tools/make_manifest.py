@@ -50,7 +50,7 @@ SELF_REFERENTIAL = {
 }
 
 SOURCE_TOP_EXT = {".py"}                      # top-level application modules
-SOURCE_TOP_FILES = {"build.spec", "build.bat", "requirements.txt"}
+SOURCE_TOP_FILES = {"build.spec", "build.bat", "requirements.txt", "requirements-build.lock"}
 SOURCE_DIRS = {"assets"}
 ASSET_SKIP_DIRS = {"screenshots"}             # documentation assets, not runtime source
 

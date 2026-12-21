@@ -15,7 +15,7 @@ accompanied by the notices their licences require.
 | **SQLite** — `sqlite3.dll`, `_sqlite3.pyd` | Public domain | The local index engine |
 | **OpenSSL** — `_ssl.pyd`, `libssl-3.dll`, `libcrypto-3.dll` | Apache License 2.0 | Bundled with Python; not used by Whereisit (no network code) |
 | **Microsoft Visual C++ runtime** — `VCRUNTIME140.dll`, `VCRUNTIME140_1.dll`, `ucrtbase.dll` | Microsoft redistributable | Redistribution permitted with applications built using MSVC |
-| **PyInstaller** (build-time only) | GPL-2.0-or-later **with bootloader exception** | Used to produce the executable; its bootloader is explicitly exempted from the GPL so packaged applications may be distributed under any licence |
+| **PyInstaller bootloader** | GPL-2.0-or-later **with bootloader exception** | Used to produce the executable; its bootloader is explicitly exempted from the GPL so packaged applications may be distributed under any licence |
 
 Whereisit is distributed under the MIT licence. See [LICENSE](../LICENSE).
 

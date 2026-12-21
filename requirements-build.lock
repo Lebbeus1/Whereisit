@@ -1,4 +1,4 @@
-# Windows x64, CPython 3.13.2. Versions used for the 0.1.23 release archive.
+# Windows x64, CPython 3.13.2. Versions used for the 0.1.24 release archive.
 altgraph==0.17.5
 packaging==24.2
 pefile==2024.8.26

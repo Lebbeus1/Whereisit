@@ -1,6 +1,6 @@
 # Whereisit security by design
 
-Application: Whereisit (version 0.1.23)
+Application: Whereisit (version 0.1.24)
 Scope: Windows desktop file-search utility built from this source package
 
 This document describes the runtime design, trust boundaries, data model and
@@ -148,7 +148,7 @@ Each control below is exercised by the standalone suites in `tests/`.
 | Sensitive-data notice | User guidance | Guided setup shows the warning before indexing; existing users may see the legacy one-time notice. Names/paths can be sensitive and the local index is readable by software running as the user. Guide/acknowledgement state is stored in `prefs.json`. |
 | Index integrity check | Fail-safe | SQLite integrity check at startup and on demand (Settings → **Verify index**). On failure the app disables results, explains why, and offers a one-click rebuild. Database errors are surfaced, never swallowed. |
 | Locations mirror | Recovery | The configured location list is mirrored to `%USERPROFILE%\.whereisit\locations.json` so a deleted or replaced `index.db` does not lose the configuration; the app restores it and offers to rescan. |
-| Delete index & app data | Removal | Settings action that removes the index, locations, preferences, favorites, history and logs (with confirmation). The executable itself is deleted by removing the file; no installer, service or registry footprint exists. |
+| Delete index & app data | Removal | Settings action that removes the index, locations, snapshot registry, mappings, preferences, favorites, history and rotating logs. After confirmation and removal the app closes. The executable itself is deleted by removing the file; no installer, service or registry footprint exists. |
 | Read-only external indexes | Data integrity | Additional index snapshots are validated and opened with SQLite read-only/immutable settings; `PRAGMA query_only` blocks writes; no migration, rebuild or filesystem watcher is started for them. |
 | Explicit path mappings | Access control | A result from an unreachable recorded path is opened only through a user-configured prefix mapping. Mappings are normalised, restricted to the chosen target prefix, and reject parent traversal. |
 | Pinned build tool | Supply chain | PyInstaller pinned to an exact, vulnerability-checked version. |
@@ -749,11 +749,11 @@ does not need Python installed. The result is functionally identical to running 
 
 1. Reviewed source package — the files listed in `SOURCE_MANIFEST.txt`.
 2. Clean Windows build machine with **Python 3.13.2** (CPython, Windows x86-64).
-3. `pip install -r requirements.txt` — installs **PyInstaller 6.22.3**, pinned and
+3. `python -m pip install -r requirements.txt -r requirements-build.lock` — installs **PyInstaller 6.22.3**, pinned and
    vulnerability-checked.
 4. `build.bat` invokes `python -m PyInstaller --noconfirm --clean` with the
    recorded work and distribution paths.
-5. Output: `dist\Whereisit-0.1.23\Whereisit.exe` (one-file, windowed).
+5. Output: `dist\Whereisit-0.1.24\Whereisit.exe` (one-file, windowed).
 
 Both `build.bat` and `build.spec` are part of the source package and can be inspected in
 full. The build is repeatable, and the executable it produces can be compared by SHA-256.

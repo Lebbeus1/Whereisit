@@ -36,3 +36,22 @@ env/
 
 # Build logs — transient output of build.bat, never part of the source package
 build_log*.txt
+
+# Local configuration, logs, snapshots and credentials
+.env
+.env.*
+!.env.example
+*.log
+*.log.[0-9]*
+*.sqlite
+*.sqlite3
+*.db-journal
+.whereisit/
+search_indexes.json
+locations.json
+prefs.json
+.pytest_cache/
+*.pfx
+*.p12
+*.pem
+*.key

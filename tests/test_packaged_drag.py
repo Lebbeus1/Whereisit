@@ -16,7 +16,11 @@ if sys.platform != "win32":
     raise SystemExit(0)
 
 ROOT = Path(__file__).resolve().parents[1]
-EXE = Path(os.environ.get("WHEREISIT_EXE", str(ROOT / "dist" / "Whereisit.exe")))
+sys.path.insert(0, str(ROOT))
+from version import __version__  # noqa: E402
+
+EXE = Path(os.environ.get("WHEREISIT_EXE",
+                          ROOT / "dist" / f"Whereisit-{__version__}" / "Whereisit.exe"))
 if not EXE.is_file():
     raise SystemExit(f"Missing packaged app: {EXE}")
 
@@ -84,7 +88,6 @@ with tempfile.TemporaryDirectory(prefix="wii-packaged-drag-") as data_dir:
     env = os.environ.copy()
     env["WHEREISIT_DATA_DIR"] = data_dir
     os.environ["WHEREISIT_DATA_DIR"] = data_dir
-    sys.path.insert(0, str(ROOT))
     import database  # noqa: E402
     import theme  # noqa: E402
 

@@ -36,6 +36,11 @@ _ROOT_NAME = "whereisit"
 _configured = False
 
 
+def log_paths():
+    """The active log and its numbered backups, excluding unrelated files."""
+    return [LOG_PATH, *(f"{LOG_PATH}.{i}" for i in range(1, _BACKUPS + 1))]
+
+
 def setup_logging(level: int | None = None) -> str:
     """Install the rotating file handler (+ console when one exists). Idempotent."""
     global _configured

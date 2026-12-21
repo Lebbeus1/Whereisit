@@ -2170,7 +2170,7 @@ class WhereIsItApp:
         if should_show:
             if not self.preview.card.canvas.winfo_manager():
                 self.preview.pack(side=tk.RIGHT, fill=tk.Y)
-                self.preview.show(self.results.selected_row())
+                self._show_preview(self.results.selected_row())
         else:
             self.preview.pack_forget()
         if self._window_frame:
@@ -2195,10 +2195,12 @@ class WhereIsItApp:
             self._check_access_async(row)
         if not self._preview_on:
             return
+        self._show_preview(row)
+
+    def _show_preview(self, row):
         self.preview.show(row)
         if row and row.get("is_dir"):
-            self._start_folder_count(row["path"])
-            self.preview.set_items("counting…")
+            self._start_folder_count(row)
 
     def _check_access_async(self, row):
         """Probe the original/mapped path off the UI thread.
@@ -2253,7 +2255,7 @@ class WhereIsItApp:
         row["access_reason"] = result.get("reason")
         row["access_mapped"] = bool(result.get("mapped"))
 
-    def _start_folder_count(self, path):
+    def _start_folder_count(self, row):
         """Count a folder's contents off the UI thread (it scans the path column).
 
         The worker hands results back through a queue: Tk calls from a non-Tk thread
@@ -2261,13 +2263,19 @@ class WhereIsItApp:
         """
         self._folder_job += 1
         job = self._folder_job
+        path = row["path"]
+        index_id = row.get("index_id") or indexes.PRIMARY_ID
+        row.pop("_folder_items", None)
+        self.preview.set_items("counting…")
 
         def work():
             try:
-                count, size = database.folder_summary(path)
-                self._folder_results.put((job, path, count, size))
+                count, size = indexes.folder_summary(index_id, path)
+                label = f"{_fmt_int(count)} items · {_fmt_size(size) or '0 B'}"
             except Exception:
                 log.exception("folder count failed for %s", path)
+                label = "Unavailable"
+            self._folder_results.put((job, row, label))
 
         threading.Thread(target=work, name="FolderCount", daemon=True).start()
 
@@ -2275,13 +2283,12 @@ class WhereIsItApp:
         """Drain folder-count results on the Tk thread (polled for the app's life)."""
         try:
             while True:
-                job, path, count, size = self._folder_results.get_nowait()
-                if job != self._folder_job:
+                job, row, label = self._folder_results.get_nowait()
+                if job != self._folder_job or self.preview.row is not row:
                     continue
-                row = self.preview.row
-                if not row or os.path.normcase(row.get("path", "")) != os.path.normcase(path):
-                    continue
-                self.preview.set_items(f"{_fmt_int(count)} items · {_fmt_size(size) or '0 B'}")
+                # Access checks and theme changes can repaint this same row later.
+                row["_folder_items"] = label
+                self.preview.set_items(label)
         except queue.Empty:
             pass
         self.root.after(120, self._poll_folder_counts)
@@ -2669,14 +2676,20 @@ class WhereIsItApp:
             self._on_integrity_result(False, message)
 
     def _erase_app_data(self):
-        """Remove the index, preferences and logs from this device."""
+        """Remove only Whereisit-owned files and close to clear in-memory data."""
+        if (self._indexer.is_indexing or self._removing_location
+                or self._index_probing or self._index_refreshing):
+            themed_message(self.root, self.t, "Index is busy",
+                           "Wait for the current index operation to finish, then try again.")
+            return
         if themed_message(
             self.root, self.t, "Delete index & app data",
             "This deletes Whereisit's local data on this device:\n\n"
             f"  •  the search index and its configuration ({database.APP_DATA})\n"
-            "  •  your theme, favorites and search history\n"
+            "  •  saved index links, path mappings, theme, favorites and search history\n"
             "  •  the diagnostic logs\n\n"
-            "Indexed source files and folders are not touched. This cannot be undone.",
+            "Source files and attached snapshots are kept. Whereisit will close.\n"
+            "This cannot be undone.",
             buttons=("Delete everything", "Cancel"),
         ) != "Delete everything":
             return
@@ -2695,10 +2708,12 @@ class WhereIsItApp:
         if self._counts_thread is not None and self._counts_thread.is_alive():
             self._counts_thread.join(timeout=5)
 
-        removed, failed = [], []
+        self._closing = True
+        failed = []
         applog.close_logging()          # release the log file before deleting it
         for path in (database.DB_PATH, database.DB_PATH + "-wal", database.DB_PATH + "-shm",
-                     database.LOCATIONS_MIRROR, theming.PREFS_PATH):
+                     database.LOCATIONS_MIRROR, theming.PREFS_PATH, indexes.registry_path(),
+                     *applog.log_paths()):
             try:
                 if not os.path.exists(path):
                     continue
@@ -2710,39 +2725,17 @@ class WhereIsItApp:
                         if attempt == 4:
                             raise
                         time.sleep(0.2)      # a reader is letting go of the file
-                removed.append(path)
             except OSError as exc:
                 failed.append(f"{path} ({exc})")
-        try:
-            if os.path.isdir(applog.LOG_DIR):
-                for name in os.listdir(applog.LOG_DIR):
-                    os.remove(os.path.join(applog.LOG_DIR, name))
-                removed.append(applog.LOG_DIR + r"\*")
-        except OSError as exc:
-            failed.append(f"{applog.LOG_DIR} ({exc})")
-
-        applog.setup_logging()          # start a fresh log after the wipe
         if failed:
-            log.warning("app data erase could not remove: %s", "; ".join(failed))
-        log.warning("app data erased by user: %d path(s) removed, %d failed",
-                    len(removed), len(failed))
-        # Reset the UI without touching the database again: opening a connection
-        # would immediately recreate an empty index.db, which defeats the action.
-        self._total = 0
-        self._index_broken = False
-        self.results.set_rows([])
-        self._update_empty_hint()
-        self.count_lbl_status.configure(text="no index")
-        self.sidebar.set_footer("no index")
-        if self._view == "settings":
-            self.locations.clear_after_wipe()
-        themed_message(
-            self.root, self.t, "App data deleted",
-            "The index, preferences, favorites, history and logs were removed.\n\n"
-            "To finish uninstalling, delete Whereisit.exe (and any copy of the "
-            "Whereisit folder)."
-            + ("\n\nSome items could not be removed:\n" + "\n".join(failed) if failed else ""),
-        )
+            themed_message(self.root, self.t, "Some app data remains",
+                           "Close any other copies of Whereisit and try again.\n\n"
+                           "Could not remove:\n" + "\n".join(failed))
+        else:
+            themed_message(self.root, self.t, "App data deleted",
+                           "Local data removed. Attached snapshots and source files "
+                           "were left in place.\n\nTo uninstall, delete Whereisit.exe.")
+        self._on_close()
 
     # ── locations + dialogs ────────────────────────────────────────────────────
 

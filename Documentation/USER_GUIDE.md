@@ -8,8 +8,7 @@ A fast desktop file-search tool for Windows that indexes local drives, network s
 
 ## Distribution
 
-Download the latest release from the project's GitHub Releases page, extract the archive,
-and double-click **`Whereisit.exe`** — no installation or Python required.
+See the [quick start](../README.md) for source and portable builds.
 
 ---
 
@@ -178,15 +177,15 @@ build.bat
 
 `build.bat` installs the pinned build tool and runs PyInstaller with a dedicated
 work directory.  
-The finished EXE lands in `dist\Whereisit-0.1.23\Whereisit.exe`.
+The finished EXE lands in `dist\Whereisit-0.1.24\Whereisit.exe`.
 
 ### Manual steps
 
 ```bat
-pip install -r requirements.txt -r requirements-build.lock
-set SOURCE_DATE_EPOCH=1795089600
+python -m pip install -r requirements.txt -r requirements-build.lock
+set SOURCE_DATE_EPOCH=1797854400
 set PYTHONHASHSEED=0
-python -m PyInstaller --noconfirm --clean --distpath dist/Whereisit-0.1.23 --workpath build/0.1.23 build.spec
+python -m PyInstaller --noconfirm --clean --distpath dist/Whereisit-0.1.24 --workpath build/0.1.24 build.spec
 ```
 
 ---
@@ -229,8 +228,9 @@ whereisit/
 
 Builds can be run from a clean Windows machine using the same commands listed above.
 
-The resulting executable is `dist\Whereisit-0.1.23\Whereisit.exe`; package that file
-into a release archive.
+The resulting executable is `dist\Whereisit-0.1.24\Whereisit.exe`. From the same
+Python installation, run `python tools/package_release.py` to create a verified
+Windows ZIP and a separate SHA-256 checksum beside the executable.
 
 The source is maintained in Git, and changes are evidenced by a hash manifest:
 
@@ -274,10 +274,10 @@ registry footprint, so uninstalling is:
    This deletes the search index, the saved locations, the additional-index
    registry and mappings, your theme preference,
    favorites, search history and the diagnostic logs, and leaves your documents
-   untouched. (Equivalently, delete the folder `%USERPROFILE%\.whereisit`.)
+   untouched. Whereisit closes after the operation.
    External `.db` snapshots are not deleted by this action; they remain wherever
    you chose to keep them.
-2. **Delete the application** — close Whereisit and delete `Whereisit.exe` (or the
+2. **Delete the application** — delete `Whereisit.exe` (or the
    folder you unzipped it into).
 
 Nothing else is left behind: the app creates no services, drivers, scheduled tasks or

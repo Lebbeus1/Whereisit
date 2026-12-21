@@ -1,88 +1,52 @@
 name: Build Whereisit
 
-# Runs automatically on main and release-branch pushes.
-# Can also be triggered manually from the GitHub Actions tab.
 on:
   push:
-    branches:
-      - main
-      - 'release/**'
+    branches: [main, 'release/**']
+  pull_request:
+    branches: [main]
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
-    runs-on: windows-latest   # PyInstaller must run on the target OS
-
-    # No write permissions: the job builds, tests and uploads an artefact only.
-    # Releases are published deliberately from a local build, so a CI rebuild is
-    # not treated as the release artefact.
-    permissions:
-      contents: read
-
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: "1"
     steps:
-
-      # 1. Check out source code
-      - name: Checkout source
-        uses: actions/checkout@v5
-
-      # 2. Set up Python
-      - name: Set up Python
-        uses: actions/setup-python@v6
+      - uses: actions/checkout@v5
         with:
-          python-version: "3.11"
-
-      # 3. Install dependencies
-      - name: Install dependencies
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13.2"
+          architecture: x64
+      - name: Verify source manifest
+        run: python tools/check_manifest.py
+      - name: Run standalone suites
+        shell: pwsh
         run: |
-          pip install -r requirements.txt     # PyInstaller is pinned
-
-      # 4. Run the suites — standalone scripts, each in its own process
-      #    (see tests/README.md; `unittest discover` would import them instead).
-      #    PYTHONIOENCODING keeps the check messages (which contain → and —)
-      #    printable on the runner's cp1252 console.
-      - name: Run tests
-        env:
-          PYTHONIOENCODING: utf-8
-        run: |
-          if (Test-Path "tests") {
-            $failed = @()
-            foreach ($suite in @("test_database", "test_indexer", "test_multi_index", "test_app_ui", "test_row_cap", "test_column_resize")) {
-              Write-Host "=== $suite ==="
-              python "tests/$suite.py"
-              if ($LASTEXITCODE -ne 0) { $failed += $suite }
-            }
-            if ($failed.Count -gt 0) {
-              Write-Host "failed suites: $($failed -join ', ')"
-              exit 1
-            }
-            Write-Host "all selected suites passed"
-          } else {
-            Write-Host "No tests directory found — skipping."
+          # Native pointer and wide-screen tests require a full desktop.
+          $suites = Get-ChildItem tests/test_*.py | Where-Object BaseName -notin 'test_window_frame','test_packaged_drag','test_adaptive_layout'
+          if (!$suites) { throw 'No suites found' }
+          foreach ($suite in $suites) {
+            Write-Host "=== $($suite.Name) ==="
+            python $suite.FullName
+            if ($LASTEXITCODE -ne 0) { throw "$($suite.Name) failed" }
           }
-        shell: pwsh
-
-      # 5. Build the single-file EXE via the PyInstaller spec
-      - name: Build EXE
-        run: pyinstaller --clean build.spec
-
-      # 6. Zip the EXE and changelog together
-      - name: Zip EXE and changelog
-        run: |
-          Copy-Item "CHANGELOG.md" "dist\CHANGELOG.md"
-          Compress-Archive -Path "dist\Whereisit.exe", "dist\CHANGELOG.md" -DestinationPath "Whereisit.zip"
-        shell: pwsh
-
-      # 7. Report the app version in the log (release tagging is deliberate, not automatic)
-      - name: Report app version
-        run: |
-          $version = (Select-String -Path "version.py" -Pattern '__version__\s*=\s*"([^"]+)"').Matches[0].Groups[1].Value
-          Write-Host "app version: $version"
-        shell: pwsh
-
-      # 8. Upload the CI build as a workflow artefact (not a release).
-      - name: Upload CI build artefact
+      - name: Build Windows executable
+        run: .\build.bat
+      - name: Package and verify archive
+        run: python tools/package_release.py
+      - name: Save CI build artefacts
+        if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v7
         with:
           name: whereisit-ci-build
-          path: Whereisit.zip
+          path: |
+            dist/Whereisit-*/*.zip
+            dist/Whereisit-*/*.sha256
           if-no-files-found: error

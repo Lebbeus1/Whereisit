@@ -1019,6 +1019,20 @@ def _annotate(rows, target: dict, order: int) -> None:
         row["access_reason"] = None
 
 
+def folder_summary(index_id: str, path: str) -> tuple[int, int]:
+    """Use the same index as the result, even for identical folder paths."""
+    if not index_id or index_id == PRIMARY_ID:
+        return database.folder_summary(path)
+    target = get_index(index_id)
+    if not target or not target["enabled"]:
+        raise LookupError("Index is no longer enabled")
+    conn = open_readonly(target["path"])
+    try:
+        return database.query_folder_summary(conn, path)
+    finally:
+        conn.close()
+
+
 def _query_one(target: dict, index_order: int, query: str, fetch_n: int,
                source_filter: str | None, order_by: str | None, reverse: bool,
                kinds, exact_total: bool, cancelled, *, browsing: bool):

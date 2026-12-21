@@ -2,6 +2,15 @@
 
 All notable changes to Whereisit are recorded here, newest first.
 
+## 0.1.24 (unreleased)
+
+- Folder previews keep their item counts when availability checks finish. Counts
+  use the selected index and exclude neighbouring folders with similar names.
+- Deleting app data also removes registered snapshot paths and mappings. The app
+  closes afterwards. Attached databases and unrelated log files stay in place.
+- Windows builds use an isolated environment and a locked toolchain. The source
+  manifest now covers the build lock file.
+
 ## 0.1.23
 
 ### Added
